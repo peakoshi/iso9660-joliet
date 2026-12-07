@@ -1,0 +1,16 @@
+[package]
+name = "iso9660-joliet"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Bounded, read-only ISO 9660 and Joliet image reader"
+authors = ["Peakoshi"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/peakoshi/iso9660-joliet"
+readme = "README.md"
+keywords = ["iso9660", "joliet", "filesystem", "disk-image"]
+categories = ["filesystem", "no-std", "parser-implementations"]
+include = ["/src/**", "/tests/**", "/examples/**", "/README.md", "/LICENSE-*"]
+
+[features]
+std = []
