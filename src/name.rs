@@ -54,7 +54,7 @@ fn decode_joliet(raw: &[u8], encoding: JolietEncoding) -> Result<String, Error> 
 
 pub(crate) fn is_component(name: &str) -> bool {
     !name.is_empty()
-        && name.len() <= 255
+        && name.encode_utf16().count() <= 255
         && !name.ends_with(['.', ' '])
         && !name.chars().any(|ch| {
             ch.is_control()

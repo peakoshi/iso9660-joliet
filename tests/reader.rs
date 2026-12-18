@@ -496,6 +496,25 @@ fn rejected_names_leave_siblings_visible_to_listing_lookup_and_walk() {
 }
 
 #[test]
+fn lists_and_finds_full_width_joliet_names_with_multibyte_characters() {
+    // 103 UCS-2 code units fill a long Joliet identifier but take 309 UTF-8 bytes.
+    let long_name = "測".repeat(103);
+    let mut data = image(true);
+    let tail = sector(&mut data, JOLIET_ROOT + 1);
+    let end = usize::from(tail[0]);
+    write_record(&mut tail[end..], &identifier(&long_name, true), 32, 0, 0);
+
+    let mut iso = open(&data);
+    let listing = iso.read_dir(&iso.root().clone()).unwrap();
+    assert_eq!(listing.last().unwrap().name(), long_name);
+    assert_eq!(iso.lookup(&long_name).unwrap().name(), long_name);
+    assert_eq!(
+        iso.lookup(&"a".repeat(256)).unwrap_err(),
+        Error::InvalidPath
+    );
+}
+
+#[test]
 fn reads_versionless_primary_file_with_a_trailing_dot() {
     let mut data = image(false);
     rename(record_at(&mut data, PRIMARY_ROOT, 3), b"README.");
