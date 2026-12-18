@@ -1,9 +1,20 @@
 # iso9660-joliet
 
-Read files and directories in ISO 9660 and Joliet data images from a byte slice
-or a custom positional reader. The core uses `no_std` with `alloc` and has zero
-dependencies. The optional `std` feature exposes `SeekReader` for
-`std::io::Read + Seek` sources.
+[![crates.io](https://img.shields.io/crates/v/iso9660-joliet.svg)](https://crates.io/crates/iso9660-joliet)
+[![docs.rs](https://img.shields.io/docsrs/iso9660-joliet)](https://docs.rs/iso9660-joliet)
+[![CI](https://github.com/peakoshi/iso9660-joliet/actions/workflows/ci.yml/badge.svg)](https://github.com/peakoshi/iso9660-joliet/actions/workflows/ci.yml)
+
+Read files and directories from ISO 9660 and Joliet disc images with bounded memory and record limits. The core uses `no_std` with `alloc` and zero dependencies; the optional `std` feature adds `SeekReader` for `std::io::Read + Seek` sources.
+
+## Try the inspect example
+
+Build a synthetic disc image in memory, list its Joliet directory tree, and stream a file with a Unicode name:
+
+```sh
+cargo run --example inspect_iso
+```
+
+## Usage
 
 ```rust
 use iso9660_joliet::{Error, Iso9660};
@@ -16,9 +27,6 @@ fn read_header(image: &[u8]) -> Result<([u8; 16], usize), Error> {
     Ok((bytes, filled))
 }
 ```
-
-Run `cargo run --example inspect_iso` to build an image in memory, list its
-Joliet tree and stream a file with a Unicode name.
 
 ## Supported images
 
