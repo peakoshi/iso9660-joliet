@@ -4,4 +4,4 @@ version = 4
 
 [[package]]
 name = "iso9660-joliet"
-version = "0.1.0"
+version = "0.1.1"

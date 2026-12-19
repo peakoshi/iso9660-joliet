@@ -1,6 +1,6 @@
 [package]
 name = "iso9660-joliet"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Bounded, read-only ISO 9660 and Joliet image reader"
