@@ -320,7 +320,8 @@ impl<R: ReadAt> Iso9660<R> {
     /// Lists a directory's entries in on-disc order.
     ///
     /// The special self and parent records are checked and omitted.
-    /// Entries with nonportable names are also omitted.
+    /// Entries that fail the path component checks are also omitted. A listed
+    /// name can exceed 255 UTF-8 bytes. Check destination limits before extraction.
     pub fn read_dir(&mut self, entry: &Entry) -> Result<Vec<Entry>, Error> {
         self.check_entry(entry, EntryKind::Directory)?;
         self.list(entry, &mut Budget::new(self.options.limits))
@@ -329,7 +330,8 @@ impl<R: ReadAt> Iso9660<R> {
     /// Looks up a slash-delimited path relative to the image root.
     ///
     /// An optional leading slash is accepted. Both `""` and `"/"` name the root.
-    /// A component must match exactly one entry under the configured comparison.
+    /// Each component may contain at most 255 UTF-16 code units and must match
+    /// exactly one entry under the configured comparison.
     pub fn lookup(&mut self, path: &str) -> Result<Entry, Error> {
         let path = path.strip_prefix('/').unwrap_or(path);
         let mut entry = self.root.clone();
@@ -370,7 +372,8 @@ impl<R: ReadAt> Iso9660<R> {
     /// Visits descendants in depth-first, on-disc order.
     ///
     /// Paths have no leading slash. The visitor can return an error to stop.
-    /// Entries with nonportable names, including their subtrees, are omitted.
+    /// Entries that fail the path component checks are omitted with their subtrees.
+    /// As with [`Self::read_dir`], names can exceed 255 UTF-8 bytes.
     /// One shared budget covers all visited directories, including empty ones.
     /// A later error may occur after earlier entries have been visited.
     pub fn walk(

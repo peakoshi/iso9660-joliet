@@ -8,7 +8,7 @@ Read files and directories from ISO 9660 and Joliet disc images with bounded mem
 
 ## Try the inspect example
 
-Build a synthetic disc image in memory, list its Joliet directory tree, and stream a file with a Unicode name:
+From the root of a clone, build a synthetic disc image in memory, list its Joliet directory tree, and stream a file with a Unicode name.
 
 ```sh
 cargo run --example inspect_iso
@@ -61,6 +61,10 @@ components, traversal, controls, embedded separators, trailing dots or spaces,
 and Windows device names are rejected in lookup paths. Directory listings and
 walks omit entries whose names fail these checks while still validating their
 records and extent chains. Entries are scoped to the reader that created them.
+
+Lookup components are limited to 255 UTF-16 code units. A listed Joliet name
+can exceed 255 bytes in UTF-8. Before extracting a file, check the destination
+filesystem's filename limit separately.
 
 Defaults cap descriptor scans at 64 sectors, directory depth at 32 below the
 root, individual directories at 16 MiB, directory work per operation at
